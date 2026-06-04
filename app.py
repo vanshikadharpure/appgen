@@ -13,9 +13,13 @@ st.caption("Describe your app → get a complete blueprint (DB + API + UI + Auth
 
 with st.sidebar:
     st.header("🔑 Configuration")
-    api_key = st.text_input("Groq API Key", type="password",
-                             placeholder="gsk_...")
-    st.markdown("Get your free key at [console.groq.com](https://console.groq.com)")
+    api_key = st.secrets.get("GROQ_API_KEY", "")
+    if not api_key:
+        api_key = st.text_input("Groq API Key", type="password",
+                                 placeholder="gsk_...")
+        st.markdown("Get your free key at [console.groq.com](https://console.groq.com)")
+    else:
+        st.success("✅ API Key loaded!")
 
     st.divider()
     st.header("📋 Example Prompts")
