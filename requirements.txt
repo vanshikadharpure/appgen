@@ -1,0 +1,4 @@
+streamlit
+groq
+jsonschema
+python-dotenv
